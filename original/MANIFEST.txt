@@ -1,0 +1,14 @@
+# Tidebreaker original characters (Blender procedural)
+
+Tidewarden: 212 verts | public/original/Tidewarden.glb
+  clips: Idle, Running_A, 1H_Melee_Attack_Chop, Hit_A, Death_A
+  renders: docs/screenshots/original/tidewarden_front.png, tidewarden_top.png
+
+Bonewretch: 220 verts | public/original/Bonewretch.glb
+  clips: Idle, Running_A, 1H_Melee_Attack_Chop, Hit_A, Death_A
+  renders: docs/screenshots/original/bonewretch_front.png, bonewretch_top.png
+
+Cavebrute: 220 verts | public/original/Cavebrute.glb
+  clips: Idle, Running_A, 1H_Melee_Attack_Chop, Hit_A, Death_A
+  renders: docs/screenshots/original/cavebrute_front.png, cavebrute_top.png
+

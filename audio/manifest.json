@@ -1,0 +1,1044 @@
+{
+  "version": "1.3.0",
+  "format": "mp3",
+  "basePath": "audio/",
+  "notes": {
+    "compatibility": "全部為 MP3（44.1 kHz），可在 macOS Safari/WebKit、Chrome、iOS、Android 以 decodeAudioData 解碼。請勿改用 OGG。",
+    "mp3Padding": "MP3 開頭有約 1105 個取樣（約 25 ms）的編碼延遲；Safari/Chrome 的 decodeAudioData 通常會依 LAME/Xing 標頭自動去除，但若不支援，BGM 循環接點可能出現極短空隙。建議 BGM 循環使用兩個 AudioBufferSourceNode 做 crossfadeSec 的交叉淡化循環，而不是只靠 source.loop。",
+    "playback": "每個事件從 files 隨機挑一個（避免連續重複同一個），playbackRate 在 pitchMin~pitchMax 之間隨機，套用 gain；cooldownMs 內重複觸發則忽略；同時發聲數超過 maxPolyphony 時停止最早的一個。"
+  },
+  "sfx": {
+    "sword_swing": {
+      "files": [
+        "sfx/sword_swing/sword_swing_01.mp3",
+        "sfx/sword_swing/sword_swing_02.mp3",
+        "sfx/sword_swing/sword_swing_03.mp3",
+        "sfx/sword_swing/sword_swing_04.mp3",
+        "sfx/sword_swing/sword_swing_05.mp3",
+        "sfx/sword_swing/sword_swing_06.mp3"
+      ],
+      "pitchMin": 0.92,
+      "pitchMax": 1.1,
+      "gain": 0.55,
+      "cooldownMs": 40,
+      "maxPolyphony": 4,
+      "filter": {
+        "type": "bandpass",
+        "freqMin": 1800,
+        "freqMax": 3200,
+        "q": 0.7,
+        "note": "可選：每次播放隨機帶通中心頻率，讓揮劍風聲有變化"
+      },
+      "description": "主角揮劍／攻擊起手的風切聲",
+      "variations": {
+        "sfx/sword_swing/sword_swing_01.mp3": {
+          "sources": [
+            {
+              "source": "OGA Swishes Sound Pack (artisticdude, CC0)",
+              "file": "swish-3.wav"
+            }
+          ],
+          "durationSec": 0.157,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 2968
+        },
+        "sfx/sword_swing/sword_swing_02.mp3": {
+          "sources": [
+            {
+              "source": "OGA Swishes Sound Pack (artisticdude, CC0)",
+              "file": "swish-5.wav"
+            }
+          ],
+          "durationSec": 0.157,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 2968
+        },
+        "sfx/sword_swing/sword_swing_03.mp3": {
+          "sources": [
+            {
+              "source": "OGA Swishes Sound Pack (artisticdude, CC0)",
+              "file": "swish-7.wav"
+            }
+          ],
+          "durationSec": 0.209,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 3804
+        },
+        "sfx/sword_swing/sword_swing_04.mp3": {
+          "sources": [
+            {
+              "source": "OGA Swishes Sound Pack (artisticdude, CC0)",
+              "file": "swish-9.wav"
+            }
+          ],
+          "durationSec": 0.209,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 3804
+        },
+        "sfx/sword_swing/sword_swing_05.mp3": {
+          "sources": [
+            {
+              "source": "OGA RPG Sound Pack (artisticdude, CC0)",
+              "file": "swing.wav"
+            }
+          ],
+          "durationSec": 0.209,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 3804
+        },
+        "sfx/sword_swing/sword_swing_06.mp3": {
+          "sources": [
+            {
+              "source": "OGA RPG Sound Pack (artisticdude, CC0)",
+              "file": "swing3.wav"
+            }
+          ],
+          "durationSec": 0.157,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 2968
+        }
+      },
+      "pitchJitter": {
+        "min": 0.92,
+        "max": 1.1
+      }
+    },
+    "sword_hit": {
+      "files": [
+        "sfx/sword_hit/sword_hit_01.mp3",
+        "sfx/sword_hit/sword_hit_02.mp3",
+        "sfx/sword_hit/sword_hit_03.mp3",
+        "sfx/sword_hit/sword_hit_04.mp3",
+        "sfx/sword_hit/sword_hit_05.mp3",
+        "sfx/sword_hit/sword_hit_06.mp3"
+      ],
+      "pitchMin": 0.9,
+      "pitchMax": 1.12,
+      "gain": 0.85,
+      "cooldownMs": 35,
+      "maxPolyphony": 6,
+      "layer": {
+        "event": "heavy_hit",
+        "gain": 0.25,
+        "pitchMin": 1.1,
+        "pitchMax": 1.25,
+        "chance": 0.35,
+        "note": "偶爾疊一層輕擊增加肉感"
+      },
+      "description": "劍刃砍中敵人／骨骼的金屬撞擊聲",
+      "variations": {
+        "sfx/sword_hit/sword_hit_01.mp3": {
+          "sources": [
+            {
+              "source": "OGA 20 Sword Sound Effects - clashes (StarNinjas, CC0)",
+              "file": "sword_clash.1.ogg"
+            }
+          ],
+          "durationSec": 0.914,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 15089
+        },
+        "sfx/sword_hit/sword_hit_02.mp3": {
+          "sources": [
+            {
+              "source": "OGA 20 Sword Sound Effects - clashes (StarNinjas, CC0)",
+              "file": "sword_clash.2.ogg"
+            }
+          ],
+          "durationSec": 0.81,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 13417
+        },
+        "sfx/sword_hit/sword_hit_03.mp3": {
+          "sources": [
+            {
+              "source": "OGA 20 Sword Sound Effects - clashes (StarNinjas, CC0)",
+              "file": "sword_clash.4.ogg"
+            }
+          ],
+          "durationSec": 0.914,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 15089
+        },
+        "sfx/sword_hit/sword_hit_04.mp3": {
+          "sources": [
+            {
+              "source": "OGA 20 Sword Sound Effects - clashes (StarNinjas, CC0)",
+              "file": "sword_clash.5.ogg"
+            }
+          ],
+          "durationSec": 0.575,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 9656
+        },
+        "sfx/sword_hit/sword_hit_05.mp3": {
+          "sources": [
+            {
+              "source": "OGA Fantasy Weapons and Apparel SFX Library (TinySized / WolfTech, CC0)",
+              "file": "sword-knife-clash-01.wav"
+            }
+          ],
+          "durationSec": 1.332,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 21776
+        },
+        "sfx/sword_hit/sword_hit_06.mp3": {
+          "sources": [
+            {
+              "source": "OGA Fantasy Weapons and Apparel SFX Library (TinySized / WolfTech, CC0)",
+              "file": "sword-knife-clash-03.wav"
+            }
+          ],
+          "durationSec": 1.176,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 19269
+        }
+      },
+      "pitchJitter": {
+        "min": 0.9,
+        "max": 1.12
+      }
+    },
+    "heavy_hit": {
+      "files": [
+        "sfx/heavy_hit/heavy_hit_01.mp3",
+        "sfx/heavy_hit/heavy_hit_02.mp3",
+        "sfx/heavy_hit/heavy_hit_03.mp3"
+      ],
+      "pitchMin": 0.85,
+      "pitchMax": 1,
+      "gain": 1,
+      "cooldownMs": 60,
+      "maxPolyphony": 4,
+      "layer": {
+        "procedural": "sub_thump",
+        "waveform": "sine",
+        "freqStartHz": 110,
+        "freqEndHz": 42,
+        "durationMs": 160,
+        "gain": 0.55,
+        "note": "程序化低頻重擊：正弦波由 110Hz 快速下滑到 42Hz，指數衰減"
+      },
+      "description": "重擊／暴擊",
+      "variations": {
+        "sfx/heavy_hit/heavy_hit_01.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "impactPunch_heavy_000.ogg"
+            },
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "impactMetal_heavy_001.ogg",
+              "gain": 0.45
+            }
+          ],
+          "durationSec": 0.653,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 10910
+        },
+        "sfx/heavy_hit/heavy_hit_02.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "impactPunch_heavy_002.ogg"
+            },
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "impactPlate_heavy_001.ogg",
+              "gain": 0.4
+            }
+          ],
+          "durationSec": 0.496,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 8402
+        },
+        "sfx/heavy_hit/heavy_hit_03.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "impactSoft_heavy_001.ogg"
+            },
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "impactPunch_heavy_004.ogg",
+              "gain": 0.6
+            }
+          ],
+          "durationSec": 0.601,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 10074
+        }
+      },
+      "pitchJitter": {
+        "min": 0.85,
+        "max": 1
+      }
+    },
+    "boss_attack": {
+      "files": [
+        "sfx/boss_attack/boss_attack_01.mp3",
+        "sfx/boss_attack/boss_attack_02.mp3",
+        "sfx/boss_attack/boss_attack_03.mp3"
+      ],
+      "pitchMin": 0.8,
+      "pitchMax": 0.95,
+      "gain": 1,
+      "cooldownMs": 120,
+      "maxPolyphony": 3,
+      "layer": {
+        "procedural": "sub_thump",
+        "waveform": "sine",
+        "freqStartHz": 90,
+        "freqEndHz": 35,
+        "durationMs": 240,
+        "gain": 0.7,
+        "note": "骸骨雙刃王劈砍落地的低頻衝擊"
+      },
+      "description": "BOSS 雙劍劈砍（已預先混入揮砍風聲＋重擊＋金屬板撞擊）",
+      "variations": {
+        "sfx/boss_attack/boss_attack_01.mp3": {
+          "sources": [
+            {
+              "source": "OGA Swishes Sound Pack (artisticdude, CC0)",
+              "file": "swish-9.wav",
+              "gain": 0.8
+            },
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "impactPunch_heavy_001.ogg",
+              "delayMs": 110
+            },
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "impactPlate_heavy_003.ogg",
+              "gain": 0.5,
+              "delayMs": 110
+            }
+          ],
+          "durationSec": 0.679,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 11327
+        },
+        "sfx/boss_attack/boss_attack_02.mp3": {
+          "sources": [
+            {
+              "source": "OGA Swishes Sound Pack (artisticdude, CC0)",
+              "file": "swish-7.wav",
+              "gain": 0.8
+            },
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "impactSoft_heavy_003.ogg",
+              "delayMs": 120
+            },
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "impactMetal_heavy_003.ogg",
+              "gain": 0.45,
+              "delayMs": 120
+            }
+          ],
+          "durationSec": 0.705,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 11745
+        },
+        "sfx/boss_attack/boss_attack_03.mp3": {
+          "sources": [
+            {
+              "source": "OGA RPG Sound Pack (artisticdude, CC0)",
+              "file": "swing.wav",
+              "gain": 0.8
+            },
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "impactPunch_heavy_003.ogg",
+              "delayMs": 100
+            },
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "impactPlate_heavy_004.ogg",
+              "gain": 0.45,
+              "delayMs": 100
+            }
+          ],
+          "durationSec": 0.705,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 11745
+        }
+      },
+      "pitchJitter": {
+        "min": 0.8,
+        "max": 0.95
+      }
+    },
+    "boss_summon": {
+      "files": [
+        "sfx/boss_summon/boss_summon_01.mp3",
+        "sfx/boss_summon/boss_summon_02.mp3"
+      ],
+      "pitchMin": 0.97,
+      "pitchMax": 1.03,
+      "gain": 0.7,
+      "cooldownMs": 2000,
+      "maxPolyphony": 1,
+      "description": "BOSS 登場重音：低頻重擊＋低沉金屬鐘殘響（v1.2.0 取代原本帶顫抖的號角聲）",
+      "variations": {
+        "sfx/boss_summon/boss_summon_01.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0) - deep soft heavy impact",
+              "file": "impactSoft_heavy_001.ogg"
+            },
+            {
+              "source": "Kenney Impact Sounds (CC0) - heavy bell",
+              "file": "impactBell_heavy_001.ogg",
+              "pitchRatio": 0.8,
+              "gain": 0.85,
+              "note": "降音高至 0.8 倍並低通 3.5 kHz"
+            }
+          ],
+          "durationSec": 1.776,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 28882
+        },
+        "sfx/boss_summon/boss_summon_02.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0) - heavy punch impact",
+              "file": "impactPunch_heavy_000.ogg"
+            },
+            {
+              "source": "Kenney Impact Sounds (CC0) - heavy bell",
+              "file": "impactBell_heavy_000.ogg",
+              "pitchRatio": 0.72,
+              "gain": 0.9,
+              "note": "降音高至 0.72 倍並低通 3.5 kHz"
+            }
+          ],
+          "durationSec": 1.646,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 26792
+        }
+      },
+      "pitchJitter": {
+        "min": 0.97,
+        "max": 1.03
+      },
+      "filter": {
+        "type": "lowpass",
+        "freqMin": 4000,
+        "freqMax": 5000,
+        "q": 0.7,
+        "note": "可選：播放時加一道低通，確保高頻不刺耳"
+      }
+    },
+    "monster_death": {
+      "files": [
+        "sfx/monster_death/monster_death_01.mp3",
+        "sfx/monster_death/monster_death_02.mp3",
+        "sfx/monster_death/monster_death_03.mp3",
+        "sfx/monster_death/monster_death_04.mp3"
+      ],
+      "pitchMin": 0.9,
+      "pitchMax": 1.12,
+      "pitchJitter": {
+        "min": 0.9,
+        "max": 1.12
+      },
+      "gain": 0.85,
+      "cooldownMs": 30,
+      "maxPolyphony": 5,
+      "description": "通用怪物死亡：柔軟倒地悶響＋泡泡破裂／消散氣音（無骨頭聲）。用於水母、柯基、鴨嘴獸、鯨魚、蜜蜂等動物怪與 Gobkit 小兵",
+      "usedFor": [
+        "水母",
+        "柯基",
+        "鴨嘴獸",
+        "鯨魚",
+        "蜜蜂",
+        "其他動物怪",
+        "Gobkit minions"
+      ],
+      "variations": {
+        "sfx/monster_death/monster_death_01.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0) - soft thud (knockback fall)",
+              "file": "impactSoft_medium_000.ogg"
+            },
+            {
+              "source": "OGA RPG Sound Pack (artisticdude, CC0) - pop / vanish",
+              "file": "bubble.wav",
+              "delayMs": 90,
+              "gain": 0.9
+            }
+          ],
+          "durationSec": 0.549,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 9238
+        },
+        "sfx/monster_death/monster_death_02.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0) - soft thud (knockback fall)",
+              "file": "impactSoft_medium_002.ogg"
+            },
+            {
+              "source": "OGA RPG Sound Pack (artisticdude, CC0) - pop / vanish",
+              "file": "bubble2.wav",
+              "delayMs": 100,
+              "gain": 0.9
+            }
+          ],
+          "durationSec": 0.522,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 8820
+        },
+        "sfx/monster_death/monster_death_03.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0) - soft thud (knockback fall)",
+              "file": "impactSoft_heavy_000.ogg"
+            },
+            {
+              "source": "OGA RPG Sound Pack (artisticdude, CC0) - pop / vanish",
+              "file": "slime4.wav",
+              "delayMs": 80,
+              "gain": 0.85
+            }
+          ],
+          "durationSec": 0.575,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 9656
+        },
+        "sfx/monster_death/monster_death_04.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0) - soft thud (knockback fall)",
+              "file": "impactSoft_medium_004.ogg"
+            },
+            {
+              "source": "OGA Fantasy Sound Effects Tinysized SFX (CC0) - pop / vanish",
+              "file": "compressed-air-spray-01.wav",
+              "delayMs": 60,
+              "gain": 0.8
+            }
+          ],
+          "durationSec": 0.627,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 10492
+        }
+      }
+    },
+    "skeleton_death": {
+      "files": [
+        "sfx/skeleton_death/skeleton_death_01.mp3",
+        "sfx/skeleton_death/skeleton_death_02.mp3",
+        "sfx/skeleton_death/skeleton_death_03.mp3",
+        "sfx/skeleton_death/skeleton_death_04.mp3"
+      ],
+      "pitchMin": 0.88,
+      "pitchMax": 1.15,
+      "gain": 0.8,
+      "cooldownMs": 30,
+      "maxPolyphony": 5,
+      "description": "骷髏類怪物死亡的骨頭散落聲（只用於 KayKit 骷髏、潮蝕衛、骸骨雙刃王 BOSS）",
+      "variations": {
+        "sfx/skeleton_death/skeleton_death_01.mp3": {
+          "sources": [
+            {
+              "source": "OGA SkeletonSFXShortPack (Colodical, CC0)",
+              "file": "skeleton1sfx_0.wav"
+            }
+          ],
+          "durationSec": 3.579,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 57721
+        },
+        "sfx/skeleton_death/skeleton_death_02.mp3": {
+          "sources": [
+            {
+              "source": "OGA SkeletonSFXShortPack (Colodical, CC0)",
+              "file": "skeleton2sfx_0.wav"
+            }
+          ],
+          "durationSec": 1.672,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 27210
+        },
+        "sfx/skeleton_death/skeleton_death_03.mp3": {
+          "sources": [
+            {
+              "source": "OGA A Lotta Bones Sound FX (Nerdzmasterz / Pathojen, CC-BY 3.0)",
+              "file": "bonessoundfx.ogg"
+            }
+          ],
+          "durationSec": 1.541,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 25120
+        },
+        "sfx/skeleton_death/skeleton_death_04.mp3": {
+          "sources": [
+            {
+              "source": "OGA Falling Bones (spookymodem, CC-BY 3.0)",
+              "file": "Falling Bones.wav"
+            }
+          ],
+          "durationSec": 2.011,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 32643
+        }
+      },
+      "pitchJitter": {
+        "min": 0.88,
+        "max": 1.15
+      },
+      "usedFor": [
+        "KayKit Skeletons",
+        "潮蝕衛",
+        "骸骨雙刃王 BOSS"
+      ]
+    },
+    "player_hurt": {
+      "files": [
+        "sfx/player_hurt/player_hurt_01.mp3",
+        "sfx/player_hurt/player_hurt_02.mp3",
+        "sfx/player_hurt/player_hurt_03.mp3"
+      ],
+      "pitchMin": 0.92,
+      "pitchMax": 1.06,
+      "gain": 0.9,
+      "cooldownMs": 150,
+      "maxPolyphony": 2,
+      "filter": {
+        "type": "lowpass",
+        "freqMin": 2500,
+        "freqMax": 5000,
+        "q": 0.8
+      },
+      "description": "主角受擊",
+      "variations": {
+        "sfx/player_hurt/player_hurt_01.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "impactPunch_medium_000.ogg"
+            }
+          ],
+          "durationSec": 0.366,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 6312
+        },
+        "sfx/player_hurt/player_hurt_02.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "impactPunch_medium_002.ogg"
+            }
+          ],
+          "durationSec": 0.418,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 7148
+        },
+        "sfx/player_hurt/player_hurt_03.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "impactSoft_medium_001.ogg"
+            }
+          ],
+          "durationSec": 0.209,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 3804
+        }
+      },
+      "pitchJitter": {
+        "min": 0.92,
+        "max": 1.06
+      }
+    },
+    "footstep": {
+      "files": [
+        "sfx/footstep/footstep_01.mp3",
+        "sfx/footstep/footstep_02.mp3",
+        "sfx/footstep/footstep_03.mp3",
+        "sfx/footstep/footstep_04.mp3",
+        "sfx/footstep/footstep_05.mp3",
+        "sfx/footstep/footstep_06.mp3"
+      ],
+      "pitchMin": 0.9,
+      "pitchMax": 1.12,
+      "gain": 0.35,
+      "cooldownMs": 120,
+      "maxPolyphony": 3,
+      "description": "腳步聲（石板地）",
+      "variations": {
+        "sfx/footstep/footstep_01.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "footstep_concrete_000.ogg"
+            }
+          ],
+          "durationSec": 0.131,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 2550
+        },
+        "sfx/footstep/footstep_02.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "footstep_concrete_001.ogg"
+            }
+          ],
+          "durationSec": 0.157,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 2968
+        },
+        "sfx/footstep/footstep_03.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "footstep_concrete_002.ogg"
+            }
+          ],
+          "durationSec": 0.157,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 2968
+        },
+        "sfx/footstep/footstep_04.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "footstep_concrete_003.ogg"
+            }
+          ],
+          "durationSec": 0.157,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 2968
+        },
+        "sfx/footstep/footstep_05.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Impact Sounds (CC0)",
+              "file": "footstep_concrete_004.ogg"
+            }
+          ],
+          "durationSec": 0.157,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 2968
+        },
+        "sfx/footstep/footstep_06.mp3": {
+          "sources": [
+            {
+              "source": "Kenney RPG Audio (CC0)",
+              "file": "footstep00.ogg"
+            }
+          ],
+          "durationSec": 0.261,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 4640
+        }
+      },
+      "pitchJitter": {
+        "min": 0.9,
+        "max": 1.12
+      }
+    },
+    "ui_click": {
+      "files": [
+        "sfx/ui_click/ui_click_01.mp3",
+        "sfx/ui_click/ui_click_02.mp3",
+        "sfx/ui_click/ui_click_03.mp3"
+      ],
+      "pitchMin": 0.98,
+      "pitchMax": 1.04,
+      "gain": 0.6,
+      "cooldownMs": 30,
+      "maxPolyphony": 2,
+      "description": "UI 按鈕點擊",
+      "variations": {
+        "sfx/ui_click/ui_click_01.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Interface Sounds (CC0)",
+              "file": "click_001.ogg"
+            }
+          ],
+          "durationSec": 0.131,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 2550
+        },
+        "sfx/ui_click/ui_click_02.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Interface Sounds (CC0)",
+              "file": "select_001.ogg"
+            }
+          ],
+          "durationSec": 0.078,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 1714
+        },
+        "sfx/ui_click/ui_click_03.mp3": {
+          "sources": [
+            {
+              "source": "Kenney Interface Sounds (CC0)",
+              "file": "select_003.ogg"
+            }
+          ],
+          "durationSec": 0.287,
+          "sampleRate": 44100,
+          "channels": 2,
+          "bitrateKbps": 128,
+          "bytes": 5058
+        }
+      },
+      "pitchJitter": {
+        "min": 0.98,
+        "max": 1.04
+      }
+    },
+    "wood_break": {
+      "files": [
+        "sfx/break/sfx_wood_break_1.mp3",
+        "sfx/break/sfx_wood_break_2.mp3"
+      ],
+      "pitchMin": 0.92,
+      "pitchMax": 1.08,
+      "gain": 0.45,
+      "cooldownMs": 50,
+      "maxPolyphony": 3,
+      "description": "木箱／木桶碎裂（克制回饋）"
+    },
+    "pot_break": {
+      "files": [
+        "sfx/break/sfx_pot_break.mp3"
+      ],
+      "pitchMin": 0.94,
+      "pitchMax": 1.1,
+      "gain": 0.42,
+      "cooldownMs": 50,
+      "maxPolyphony": 3,
+      "description": "陶罐碎裂（克制回饋）"
+    },
+    "coin_pickup": {
+      "files": [
+        "sfx/coin/sfx_coin_1.mp3",
+        "sfx/coin/sfx_coin_2.mp3",
+        "sfx/coin/sfx_coin_3.mp3",
+        "sfx/coin/sfx_coin_4.mp3",
+        "sfx/coin/sfx_coin_5.mp3"
+      ],
+      "pitchMin": 0.98,
+      "pitchMax": 1.06,
+      "gain": 0.96,
+      "cooldownMs": 28,
+      "maxPolyphony": 6,
+      "description": "拾取金幣的響亮金屬硬幣聲，連續拾取時音高微升"
+    },
+    "chest_open": {
+      "files": [
+        "sfx/coin/sfx_chest_coins.mp3"
+      ],
+      "pitchMin": 0.98,
+      "pitchMax": 1.04,
+      "gain": 1,
+      "cooldownMs": 180,
+      "maxPolyphony": 2,
+      "description": "開啟寶箱時的金屬硬幣傾瀉聲"
+    },
+    "fountain_heal": {
+      "files": [],
+      "procedural": "fountain",
+      "gain": 0.5,
+      "cooldownMs": 180,
+      "maxPolyphony": 2,
+      "description": "治療泉／治療拾取的水聲與回復鐘音"
+    },
+    "trap_spring": {
+      "files": [
+        "sfx/trap/sfx_trap_spring.mp3"
+      ],
+      "pitchMin": 0.94,
+      "pitchMax": 1.06,
+      "gain": 0.88,
+      "cooldownMs": 80,
+      "maxPolyphony": 3,
+      "description": "地板機關彈出的金屬撞擊聲"
+    },
+    "trap_hit": {
+      "files": [
+        "sfx/trap/sfx_trap_hit_1.mp3",
+        "sfx/trap/sfx_trap_hit_2.mp3"
+      ],
+      "pitchMin": 0.94,
+      "pitchMax": 1.08,
+      "gain": 0.9,
+      "cooldownMs": 40,
+      "maxPolyphony": 4,
+      "description": "打擊機關時的金屬脆響"
+    },
+    "trap_break": {
+      "files": [
+        "sfx/trap/sfx_trap_break.mp3"
+      ],
+      "pitchMin": 0.92,
+      "pitchMax": 1.04,
+      "gain": 0.98,
+      "cooldownMs": 80,
+      "maxPolyphony": 2,
+      "description": "機關被打碎時的金屬破裂聲"
+    },
+    "projectile_wall": {
+      "files": [
+        "sfx/impact/sfx_projectile_wall_hit.mp3"
+      ],
+      "pitchMin": 0.95,
+      "pitchMax": 1.12,
+      "gain": 0.28,
+      "cooldownMs": 70,
+      "maxPolyphony": 4,
+      "description": "飛彈撞牆輕量火星聲"
+    }
+  },
+  "bgm": {
+    "dungeon": {
+      "file": "bgm/dungeon_loop.mp3",
+      "gain": 0.55,
+      "loop": true,
+      "crossfadeSec": 4,
+      "title": "Great Labyrinth (Orchestral dungeon music)",
+      "author": "MintoDog",
+      "license": "CC0",
+      "sourceUrl": "https://opengameart.org/content/great-labyrinthorchestral-dungeon-music",
+      "usage": "地下城探索／一般戰鬥；boss→dungeon 狀態轉場淡入淡出秒數",
+      "durationSec": 132.78,
+      "sampleRate": 44100,
+      "channels": 2,
+      "bitrateKbps": 128,
+      "bytes": 2124947
+    },
+    "boss": {
+      "file": "bgm/boss_loop.mp3",
+      "gain": 0.6,
+      "loop": true,
+      "crossfadeSec": 3.5,
+      "title": "Blackmoor Colossus (Colossal Boss Battle Theme) - Loop",
+      "author": "Matthew Pablo",
+      "license": "CC-BY 3.0",
+      "sourceUrl": "https://opengameart.org/content/colossal-boss-battle-theme",
+      "usage": "骸骨雙刃王 BOSS 戰；dungeon→boss 狀態轉場淡入淡出秒數",
+      "note": "原始 loop 檔接縫不連續，已用 1.0 秒等功率交叉淡化修復接縫（loop seam 與狀態轉場 crossfadeSec 分開）",
+      "durationSec": 116.689,
+      "sampleRate": 44100,
+      "channels": 2,
+      "bitrateKbps": 128,
+      "bytes": 1867484
+    },
+    "ambience": {
+      "file": "bgm/dungeon_ambience.mp3",
+      "gain": 0.35,
+      "loop": true,
+      "crossfadeSec": 2,
+      "title": "Dark Cavern Ambient (2, continuous loop)",
+      "author": "Paul Wortmann",
+      "license": "CC0",
+      "sourceUrl": "https://opengameart.org/content/dark-cavern-ambient",
+      "usage": "地下城環境底噪（低音量墊在 BGM 下）",
+      "note": "檔案本身已正規化到 -26.6 LUFS，再乘 gain 0.35",
+      "durationSec": 25.051,
+      "sampleRate": 44100,
+      "channels": 2,
+      "bitrateKbps": 128,
+      "bytes": 401283
+    }
+  },
+  "mix": {
+    "masterGain": 0.9,
+    "sfxBusGain": 1,
+    "bgmBusGain": 0.8,
+    "limiter": {
+      "thresholdDb": -1,
+      "ratio": 20
+    }
+  }
+}

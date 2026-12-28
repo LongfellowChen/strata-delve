@@ -1,0 +1,4 @@
+Quaternius CC0 characters for Tidebreaker
+Knight.glb   ~2058 verts  Animated Knight Pack
+Skeleton.glb ~2045 verts  Animated Monster Pack
+Cyclops.glb  ~651 verts   Cute Animated Monsters Pack

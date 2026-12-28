@@ -1,0 +1,11 @@
+Quaternius 3D models (KnightCharacter, Skeleton, Cyclops)
+License: Creative Commons Zero (CC0 1.0)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Author: Quaternius — https://quaternius.com
+Packs:
+  - Animated Knight Pack — https://quaternius.com/packs/knightcharacter.html
+  - Animated Monster Pack — https://quaternius.com/packs/animatedmonster.html
+  - Cute Animated Monsters Pack — https://quaternius.com/packs/cutemonsters.html
+
+Free for personal and commercial use. Crediting Quaternius is appreciated but not required.
